@@ -8,12 +8,12 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Spark and Delta generated data
-metastore_db/
-derby.log/
-checkpoints/
-delta_data/
-warehouse/
-*.log
+# metastore_db/
+# derby.log/
+# checkpoints/
+# delta_data/
+# warehouse/
+# *.log
 
 # Environment variables and secrets
 .env
