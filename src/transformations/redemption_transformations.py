@@ -152,3 +152,50 @@ def flatten_redemption_data(raw_df):
     )
 
     return flattened_df
+
+
+def enrich_redemptions_with_members(
+    redemption_df,
+    member_df
+):
+    """
+    Enrich redemption transactions with member
+    profile attributes using Member ID.
+    """
+
+    # Select only required member columns
+    member_lookup_df = member_df.select(
+        "member_id",
+        "member_name",
+        "country",
+        "tier_code",
+        "age",
+        "stale_member"
+    )
+
+    # LEFT JOIN to retain all redemption transactions
+    enriched_df = (
+        redemption_df.alias("r")
+        .join(
+            member_lookup_df.alias("m"),
+            F.col("r.member_id") == F.col("m.member_id"),
+            "left"
+        )
+        .select(
+            F.col("r.member_id"),
+            F.col("m.member_name"),
+            F.col("m.country"),
+            F.col("m.tier_code"),
+            F.col("m.age"),
+            F.col("m.stale_member"),
+
+            F.col("r.txn_id"),
+            F.col("r.txn_date"),
+            F.col("r.partner"),
+            F.col("r.miles_redeemed"),
+            F.col("r.status"),
+            F.col("r.feed_date")
+        )
+    )
+
+    return enriched_df

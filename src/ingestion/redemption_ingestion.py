@@ -14,11 +14,14 @@ def ingest_redemption_file(
     """
 
     # Read the entire JSON document as one string
-    source_df = (
-        spark.read
-        .option("wholetext", True)
-        .text(file_path)
-    )
+    # source_df = (
+    #     spark.read
+    #     .option("wholetext", True)
+    #     .text(file_path)
+    # )
+    rdd = spark.sparkContext.wholeTextFiles(file_path)
+    df = rdd.toDF(["file_path", "value"])
+    source_df = df.select("value")
 
     # Attach ingestion metadata
     raw_df = source_df.select(
