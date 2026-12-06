@@ -8,7 +8,6 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Spark and Delta generated data
-spark-warehouse/
 metastore_db/
 derby.log/
 checkpoints/
