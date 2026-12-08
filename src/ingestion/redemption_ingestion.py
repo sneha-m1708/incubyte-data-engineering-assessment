@@ -21,14 +21,14 @@ def ingest_redemption_file(
     # )
     rdd = spark.sparkContext.wholeTextFiles(file_path)
     df = rdd.toDF(["file_path", "value"])
-    source_df = df.select("value")
+    # source_df = df.select("value")
 
     # Attach ingestion metadata
-    raw_df = source_df.select(
+    raw_df = df.select(
         F.col("value").alias("raw_payload"),
 
         F.regexp_extract(
-            F.input_file_name(),
+            F.col("file_path"),
             r"([^/]+)$",
             1
         ).alias("source_file_name"),

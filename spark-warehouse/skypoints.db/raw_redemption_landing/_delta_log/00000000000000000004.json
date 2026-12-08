@@ -1,0 +1,2 @@
+{"commitInfo":{"timestamp":1796717903654,"operation":"TRUNCATE","operationParameters":{},"readVersion":3,"isolationLevel":"Serializable","isBlindAppend":false,"operationMetrics":{"numRemovedFiles":"1","executionTimeMs":"14123"},"engineInfo":"Apache-Spark/4.0.5 Delta-Lake/4.4.1","txnId":"738158c8-ea3a-478f-afe4-e940d19ab53c"}}
+{"remove":{"path":"part-00000-d8300922-6ca1-47d5-bf37-75ae32820010-c000.snappy.parquet","deletionTimestamp":1796717903652,"dataChange":true,"extendedFileMetadata":true,"partitionValues":{},"size":3977,"stats":"{\"numRecords\":1}"}}
